@@ -1,6 +1,7 @@
 import json
 import os
 
+import matplotlib.pyplot as plt
 import pandas as pd
 
 
@@ -8,6 +9,7 @@ def plot_histograms(data_set, postfix, source_path):
     for col in data_set.columns:
         fig = data_set.plot(y=col, kind="hist").get_figure()
         fig.savefig(os.path.join(source_path, f"{col}_{postfix}.png"))
+        plt.close(fig)
 
 
 def main(

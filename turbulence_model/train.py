@@ -2,6 +2,7 @@ import json
 import os
 import time
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import torch
@@ -313,6 +314,7 @@ def load_data(
     for col in input_features.columns:
         fig = input_features.plot(y=col, kind="hist").get_figure()
         fig.savefig(os.path.join(root_path, f"{col}.png"))
+        plt.close(fig)
 
     # Split intro Train, Valid, and Test
     train_size = int(1 * data_set_size)
