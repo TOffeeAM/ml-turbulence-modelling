@@ -1,6 +1,101 @@
 [build-system]
-requires = ["setuptools >= 45", "wheel"]
+requires = ["setuptools>=80", "setuptools-scm[simple]>=10"]
 build-backend = "setuptools.build_meta"
 
-[tool.isort]
-profile = "black"
+[project]
+name = "ml-turbulence-modelling"
+description = "AI driven turbulence models"
+readme = "README.md"
+authors = [{ name = "TOffeeAM" }]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+keywords = ["ai", "CFD", "turbulence"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dynamic = ["version"]
+dependencies = [
+    "fluidfoam>=0.3.1",
+    "matplotlib>=3.10.8",
+    "numpy>=2.3.2",
+    "pandas>=3.0",
+    "scipy==1.18.1",
+    "torch==2.15.0",
+]
+
+[project.urls]
+Source = "https://github.com/TOffeeAM/ml-turbulence-modelling"
+Issues = "https://github.com/TOffeeAM/ml-turbulence-modelling/issues"
+
+[dependency-groups]
+dev = [
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["turbulence_model*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    # pycodestyle errors
+    "E",
+    # pycodestyle warnings
+    "W",
+    # Pyflakes
+    "F",
+    # isort
+    "I",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # NumPy-specific rules
+    "NPY",
+    # flake8-pytest-style
+    "PT",
+    # Ruff-specific rules
+    "RUF",
+    # flake8-comprehensions
+    "C4",
+    # flake8-bandit (security)
+    "S",
+    # mccabe complexity
+    "C90",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # disable asserts
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--import-mode=importlib",
+]
+
+[tool.coverage.run]
+source = ["turbulence_model"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
