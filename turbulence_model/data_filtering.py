@@ -1,5 +1,5 @@
 import json
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -8,7 +8,7 @@ import pandas as pd
 def plot_histograms(data_set, postfix, source_path):
     for col in data_set.columns:
         fig = data_set.plot(y=col, kind="hist").get_figure()
-        fig.savefig(os.path.join(source_path, f"{col}_{postfix}.png"))
+        fig.savefig(Path(source_path, f"{col}_{postfix}.png"))
         plt.close(fig)
 
 
@@ -30,20 +30,20 @@ def main(
     arguments = locals()
 
     # Step 0 - Set Paths
-    source_path = os.path.join(
+    source_path = Path(
         root_path,
         Heat_Exchanger_type,
         High_Fedility_type,
         Reynolds_Number,
         "preprocessed",
     )
-    with open(os.path.join(source_path, "data_filtering_arguments.json"), "w") as fp:
+    with (source_path / "data_filtering_arguments.json").open("w") as fp:
         json.dump(arguments, fp)
 
     print("The K threshold is: ", k_threshold)
 
     # Step 1 - Load data
-    input_features_path = os.path.join(source_path, "Neural_Network_data.csv")
+    input_features_path = source_path / "Neural_Network_data.csv"
     data_set = pd.read_csv(input_features_path)
     data_set = data_set.drop(columns="Unnamed: 0")
     input_feature_names = ["I_1", "I_2", "V_R", "R_T", "T_I"]
@@ -92,10 +92,9 @@ def main(
     for num in data_breakdown:
         dataset_size = int((data_set.shape[0]) * num)
         data_ = data_set[0:dataset_size]
-        directory = os.path.join(source_path, f"{int(num * 100)}%_Data")
-        if not os.path.exists(directory):
-            os.makedirs(directory)
-        data_file = os.path.join(directory, "data_set.csv")
+        directory = source_path / f"{int(num * 100)}%_Data"
+        directory.mkdir(parents=True, exist_ok=True)
+        data_file = directory / "data_set.csv"
         data_.to_csv(data_file)
 
 

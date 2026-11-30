@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -23,12 +23,14 @@ def plot_graphs(
     """
     Plottinig function to understand c1 mapping and losses
     """
+    model_path = Path(model_path)
+
     # Step 1 - Plot overalll loss
     plt.plot(epoch_list[: epoch + 1], train_loss_data, "o", color="blue", label="Training Loss")
     plt.title("Training Loss")
     plt.xlabel("Number of Epochs")
     plt.ylabel("Loss")
-    plt.savefig(os.path.join(model_path, "training_loss.png"))
+    plt.savefig(model_path / "training_loss.png")
     plt.close()
 
     # Step 2 - Plot component normalised losses
@@ -58,7 +60,7 @@ def plot_graphs(
                 col.set_ylabel("Relative Error " + type_loss + " " + plots[i]["label"])
                 i += 1
 
-        plt.savefig(os.path.join(model_path, f"training_{type_loss}_loss.png"))
+        plt.savefig(model_path / f"training_{type_loss}_loss.png")
         plt.close()
 
     # Step 3 - Plot c1 output
@@ -66,7 +68,7 @@ def plot_graphs(
         plt.plot(input_feature_all, c1_all, "o", color="blue", label="C1 Outputs")
         plt.xlabel(input_feature_list[counter])
         plt.ylabel("C1")
-        plt.savefig(os.path.join(model_path, f"c1vs{input_feature_list[counter]}.png"))
+        plt.savefig(model_path / f"c1vs{input_feature_list[counter]}.png")
         plt.close()
 
     # Step 4 - Plot c1 histogram
@@ -74,7 +76,7 @@ def plot_graphs(
     plt.hist(c1_all_np, density=True, bins=30)
     plt.xlabel("C1")
     plt.ylabel("Density")
-    plt.savefig(os.path.join(model_path, "c1_hist.png"))
+    plt.savefig(model_path / "c1_hist.png")
     plt.close()
 
     # Step 5 - Contour plot
@@ -85,7 +87,7 @@ def plot_graphs(
     X, Y = np.meshgrid(x, y)
     Z = griddata((input_feature_1_all_np, input_feature_2_all_np), c1_all_np, (X, Y), method="nearest")
 
-    with open(os.path.join(model_path, "mapping0.npy"), "wb") as f:
+    with (model_path / "mapping0.npy").open("wb") as f:
         np.save(f, X)
         np.save(f, Y)
         np.save(f, Z)
@@ -95,5 +97,5 @@ def plot_graphs(
     plt.xlabel(input_feature_list[0])
     plt.ylabel(input_feature_list[1])
     plt.title(f"C1 model{model_id}")
-    plt.savefig(os.path.join(model_path, "c1_contour.png"))
+    plt.savefig(model_path / "c1_contour.png")
     plt.close()

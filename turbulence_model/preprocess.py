@@ -1,5 +1,5 @@
 import math
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -59,8 +59,8 @@ def main(  # noqa: C901
     data_dict = {}
 
     # Step 1 - Get list of all simulations
-    source_path = os.path.join(root_path, source_dir, type, reynolds_number, "raw")
-    target_path = os.path.join(root_path, source_dir, type, reynolds_number, "preprocessed")
+    source_path = Path(root_path, source_dir, type, reynolds_number, "raw")
+    target_path = Path(root_path, source_dir, type, reynolds_number, "preprocessed")
 
     # Step 2 - Loop through all field variables
     dataset_size = None
@@ -138,8 +138,8 @@ def main(  # noqa: C901
             Neural_Network_dict[colmn_name] = data_dict[name][:, i]
 
     Neural_Network_df = pd.DataFrame(Neural_Network_dict)
-    os.makedirs(target_path, exist_ok=True)
-    Neural_Network_data_path = os.path.join(target_path, "Neural_Network_data.csv")
+    target_path.mkdir(parents=True, exist_ok=True)
+    Neural_Network_data_path = target_path / "Neural_Network_data.csv"
     Neural_Network_df.to_csv(Neural_Network_data_path)
 
 
