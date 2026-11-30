@@ -39,7 +39,7 @@ def main(
     # Step 1 - Load data
     input_features_path = os.path.join(source_path, "Neural_Network_data.csv")
     data_set = pd.read_csv(input_features_path)
-    data_set.drop(labels="Unnamed: 0", axis=1, inplace=True)
+    data_set = data_set.drop(columns="Unnamed: 0")
     input_feature_names = ["I_1", "I_2", "V_R", "R_T", "T_I"]
     print("The shape before filtering: ", data_set.shape)
 
@@ -49,7 +49,7 @@ def main(
     k_min = data_set["k"].min()
     data_set["k"] = (data_set["k"] - k_min) / (k_max - k_min)
     data_set = data_set[data_set["k"] > k_threshold]
-    data_set.reset_index(drop=True, inplace=True)
+    data_set = data_set.reset_index(drop=True)
     data_set["k"] = (data_set["k"] * (k_max - k_min)) + k_min
     print("Shape after k filtering: ", data_set.shape)
 
@@ -58,10 +58,7 @@ def main(
 
     # Step 4 - Filtering Tails of distributions
     print("Shape before filtering: ", data_set.shape)
-    quantiles_dict = {}
-    for key in cutoffs:
-        quantiles_dict[key] = data_set[[key]].quantile(cutoffs[key])[0]
-    quantiles = pd.Series(quantiles_dict)
+    quantiles = pd.Series({key: data_set[key].quantile(cutoff) for key, cutoff in cutoffs.items()})
     data_set = data_set[~((data_set[cutoffs.keys()] > (quantiles))).any(axis=1)]
     print("Shape after filtering: ", data_set.shape)
     data_set_size = data_set.shape[0]
@@ -82,7 +79,7 @@ def main(
 
     # Step 7 - Remove unused data
     labels_to_drop = ["V_ij3", "V_ij6", "V_ij7", "ReTotMean3", "ReTotMean6", "ReTotMean7"]
-    data_set.drop(labels=labels_to_drop, axis=1, inplace=True)
+    data_set = data_set.drop(columns=labels_to_drop)
 
     # Step 8 - Create sub-datasets
 
