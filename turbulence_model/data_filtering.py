@@ -19,17 +19,15 @@ def main(
     input_feature_list=None,
     k_threshold=0.1,
     data_breakdown_cutoff=True,
+    root_path="./Data",
 ):
     if cutoffs is None:
         cutoffs = {"I_1": 0.95, "I_2": 0.95}
     if input_feature_list is None:
         input_feature_list = ["V_R", "R_T"]
     arguments = locals()
-    with open(os.path.join("data_filtering_arguments.json"), "w") as fp:
-        json.dump(arguments, fp)
 
     # Step 0 - Set Paths
-    root_path = "./Data"
     source_path = os.path.join(
         root_path,
         Heat_Exchanger_type,
@@ -37,6 +35,8 @@ def main(
         Reynolds_Number,
         "preprocessed",
     )
+    with open(os.path.join(source_path, "data_filtering_arguments.json"), "w") as fp:
+        json.dump(arguments, fp)
 
     print("The K threshold is: ", k_threshold)
 
