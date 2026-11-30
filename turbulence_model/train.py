@@ -129,6 +129,7 @@ def main(  # noqa: C901
         input_feature_list,
         output_feature_list,
         data_cut_off,
+        root_path=root_path,
     )
     # Optional - Set loss contribution of diagonal terms to zero
     if ignore_diagonals:
@@ -276,6 +277,7 @@ def load_data(
     input_feature_list,
     output_feature_list,
     data_cut_off,
+    root_path="./Data",
 ):
     """
     Load data from files and add to Dataloader
@@ -310,7 +312,7 @@ def load_data(
     # Plot input features:
     for col in input_features.columns:
         fig = input_features.plot(y=col, kind="hist").get_figure()
-        fig.savefig(f"./Data/{col}.png")
+        fig.savefig(os.path.join(root_path, f"{col}.png"))
 
     # Split intro Train, Valid, and Test
     train_size = int(1 * data_set_size)
