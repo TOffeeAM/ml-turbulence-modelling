@@ -7,7 +7,7 @@ from fluidfoam import readscalar, readsymmtensor, readtensor, readvector
 
 
 def orderofMag(number):
-    return math.floor(math.log(number, 10))
+    return math.floor(math.log10(number))
 
 
 def magnitude(matrix):
@@ -138,6 +138,7 @@ def main(  # noqa: C901
             Neural_Network_dict[colmn_name] = data_dict[name][:, i]
 
     Neural_Network_df = pd.DataFrame(Neural_Network_dict)
+    os.makedirs(target_path, exist_ok=True)
     Neural_Network_data_path = os.path.join(target_path, "Neural_Network_data.csv")
     Neural_Network_df.to_csv(Neural_Network_data_path)
 
