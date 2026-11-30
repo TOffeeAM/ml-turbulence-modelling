@@ -62,8 +62,7 @@ def main(
     target_path = os.path.join(root_path, source_dir, type, reynolds_number, "preprocessed")
 
     # Step 2 - Loop through all field variables
-    dataset_size = 1
-    folder_name = ""
+    dataset_size = None
 
     for name in variable_names:
         folder_name = variable_names[name]["folder"]
@@ -82,14 +81,16 @@ def main(
 
         elif variable_names[name]["type"] == "asymmetric-tensor":
             data_read = readtensor(source_path, folder_name, name).T
+        else:
+            raise ValueError(f"Unknown field type {variable_names[name]['type']!r} for variable {name}")
 
         dataset_size_new = data_read.shape[0]
-        data_dict[name] = data_read
-        data_read = 0
-
-        if dataset_size > 0 and dataset_size != dataset_size_new:
-            assert f"Inconsistent data load. Variable {name} has an different number of cells"
+        if dataset_size is not None and dataset_size != dataset_size_new:
+            raise ValueError(
+                f"Inconsistent data load: variable {name} has {dataset_size_new} cells, expected {dataset_size}"
+            )
         dataset_size = dataset_size_new
+        data_dict[name] = data_read
 
     Neural_Network_dict = {}
     UMean = data_dict["UMean"]
