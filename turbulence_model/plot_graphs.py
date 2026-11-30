@@ -69,8 +69,9 @@ def plot_graphs(
             plt.savefig(os.path.join(model_path, f"c1vs{input_feature_list[counter]}.png"))
             plt.close()
 
-        # Step 4 - Plot c1 historgam
-        plt.hist(input_feature_1_all, density=True, bins=30)
+        # Step 4 - Plot c1 histogram
+        c1_all_np = np.asarray(c1_all).ravel()
+        plt.hist(c1_all_np, density=True, bins=30)
         plt.xlabel("C1")
         plt.ylabel("Density")
         plt.savefig(os.path.join(model_path, "c1_hist.png"))
@@ -79,7 +80,6 @@ def plot_graphs(
         # Step 5 - Contour plot
         input_feature_1_all_np = np.array(input_feature_1_all)
         input_feature_2_all_np = np.array(input_feature_2_all)
-        c1_all_np = np.array(c1_all).flatten()
         x = np.linspace(input_feature_1_all_np.min(), input_feature_1_all_np.max(), resolution_grid)
         y = np.linspace(input_feature_2_all_np.min(), input_feature_2_all_np.max(), resolution_grid)
         X, Y = np.meshgrid(x, y)
