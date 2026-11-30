@@ -3,7 +3,7 @@ import torch
 
 class FNN(torch.nn.Module):
     def __init__(self, n_inputs, n_outputs, num_hidden_layers, num_neurons):
-        super(FNN, self).__init__()
+        super().__init__()
         self.inputs = n_inputs
         self.outputs = n_outputs
         self.num_neurons = num_neurons

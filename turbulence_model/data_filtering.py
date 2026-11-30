@@ -15,11 +15,15 @@ def main(
     Heat_Exchanger_type="Heat Exchanger 1",
     High_Fedility_type="LES",
     Reynolds_Number="2243",
-    cutoffs={"I_1": 0.95, "I_2": 0.95},
-    input_feature_list=["V_R", "R_T"],
+    cutoffs=None,
+    input_feature_list=None,
     k_threshold=0.1,
     data_breakdown_cutoff=True,
 ):
+    if cutoffs is None:
+        cutoffs = {"I_1": 0.95, "I_2": 0.95}
+    if input_feature_list is None:
+        input_feature_list = ["V_R", "R_T"]
     arguments = locals()
     with open(os.path.join("data_filtering_arguments.json"), "w") as fp:
         json.dump(arguments, fp)
@@ -59,19 +63,17 @@ def main(
     # Step 4 - Filtering Tails of distributions
     print("Shape before filtering: ", data_set.shape)
     quantiles = pd.Series({key: data_set[key].quantile(cutoff) for key, cutoff in cutoffs.items()})
-    data_set = data_set[~((data_set[cutoffs.keys()] > (quantiles))).any(axis=1)]
+    data_set = data_set[~(data_set[cutoffs.keys()] > (quantiles)).any(axis=1)]
     print("Shape after filtering: ", data_set.shape)
-    data_set_size = data_set.shape[0]
 
     # Step 5 - Postfiltering histograms of all features
     plot_histograms(data_set, "postfilter", source_path)
 
     # Step 6 - Normalise input features
-    i = 0
     for name in input_feature_names:
-        max = (data_set[name]).max()
-        min = (data_set[name]).min()
-        data_set[name] = (data_set[name] - min) / (max - min)
+        col_max = data_set[name].max()
+        col_min = data_set[name].min()
+        data_set[name] = (data_set[name] - col_min) / (col_max - col_min)
 
     # Step 6 - Shuflle data
     shuffle_data = data_set.sample(frac=1)
@@ -88,7 +90,7 @@ def main(
     for num in data_breakdown:
         dataset_size = int((data_set.shape[0]) * num)
         data_ = data_set[0:dataset_size]
-        directory = os.path.join(source_path, f"{int(num*100)}%_Data")
+        directory = os.path.join(source_path, f"{int(num * 100)}%_Data")
         if not os.path.exists(directory):
             os.makedirs(directory)
         data_file = os.path.join(directory, "data_set.csv")

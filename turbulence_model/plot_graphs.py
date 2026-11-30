@@ -33,7 +33,7 @@ def plot_graphs(
 
     # Step 2 - Plot component normalised losses
     for type_loss in ["mse", "normalised"]:
-        fig, ax = plt.subplots(2, 4, figsize=(15, 5), constrained_layout=True, sharex=False, sharey=False)
+        _, ax = plt.subplots(2, 4, figsize=(15, 5), constrained_layout=True, sharex=False, sharey=False)
         train_loss_list = (
             train_norm_loss_by_component_list if type_loss == "normalised" else train_loss_by_component_list
         )
@@ -94,6 +94,6 @@ def plot_graphs(
         plt.colorbar()
         plt.xlabel(input_feature_list[0])
         plt.ylabel(input_feature_list[1])
-        plt.title(f"C1 model{str(model_id)}")
+        plt.title(f"C1 model{model_id}")
         plt.savefig(os.path.join(model_path, "c1_contour.png"))
         plt.close()
