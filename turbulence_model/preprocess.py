@@ -37,13 +37,14 @@ def variable_size(type):
         return 9
 
 
-def main(
+def main(  # noqa: C901
     root_path="./Data",
     source_dir="Heat Exchanger 1",
     type="LES",
     reynolds_number="2243",
     high_fidelity="High_Fedility",
     frozen="Frozen_K_Omega",
+    nu=None,
 ):
     variable_names = {
         "k": {"type": "scalar", "folder": frozen},
@@ -101,7 +102,8 @@ def main(
     Neural_Network_dict["k"] = k
 
     print("Calculating local reynolds number.....", "\n")
-    nu = input("Insert value kinematic viscosity: ")
+    if nu is None:
+        nu = input("Insert value kinematic viscosity: ")
     nu = float(nu)
     wall_dist = data_dict["WallDistance"]
     R_T = (wall_dist * np.sqrt(k)) / nu
