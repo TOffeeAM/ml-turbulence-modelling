@@ -46,7 +46,8 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["turbulence_model*"]
+where = ["src"]
+include = ["toffeex.mlturb*"]
 
 [tool.ruff]
 line-length = 120
@@ -93,7 +94,7 @@ addopts = [
 ]
 
 [tool.coverage.run]
-source = ["turbulence_model"]
+source_pkgs = ["toffeex.mlturb"]
 branch = true
 
 [tool.coverage.report]

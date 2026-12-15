@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from turbulence_model.data_filtering import main
+from toffeex.mlturb.data_filtering import main
 
 N_ROWS = 200
 K_THRESHOLD = 0.1

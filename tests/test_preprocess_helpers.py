@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from turbulence_model.preprocess import magnitude, orderofMag, symm_tensor_convert, variable_size
+from toffeex.mlturb.preprocess import magnitude, orderofMag, symm_tensor_convert, variable_size
 
 
 def test_magnitude_is_row_wise_sum_of_squares():

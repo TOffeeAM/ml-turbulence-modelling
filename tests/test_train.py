@@ -7,9 +7,9 @@ import numpy as np
 import pytest
 import torch
 
-from turbulence_model.FNN import FNN
-from turbulence_model.plot_graphs import plot_graphs
-from turbulence_model.train import load_data, main
+from toffeex.mlturb.FNN import FNN
+from toffeex.mlturb.plot_graphs import plot_graphs
+from toffeex.mlturb.train import load_data, main
 
 DROPPED = ["V_ij3", "V_ij6", "V_ij7", "ReTotMean3", "ReTotMean6", "ReTotMean7"]
 PLOTS = [
