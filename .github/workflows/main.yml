@@ -24,7 +24,7 @@ jobs:
         with:
           fetch-depth: 0 # setuptools-scm derives the version from git history
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
           activate-environment: true
