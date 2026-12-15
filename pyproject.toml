@@ -29,8 +29,8 @@ dependencies = [
     "matplotlib>=3.10.8",
     "numpy>=2.3.2",
     "pandas>=3.0",
-    "scipy==1.18.1",
-    "torch==2.15.0",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
 ]
 
 [project.urls]
