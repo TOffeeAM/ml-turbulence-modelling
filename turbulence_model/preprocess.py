@@ -1,5 +1,5 @@
 import math
-import os
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -7,7 +7,7 @@ from fluidfoam import readscalar, readsymmtensor, readtensor, readvector
 
 
 def orderofMag(number):
-    return math.floor(math.log(number, 10))
+    return math.floor(math.log10(number))
 
 
 def magnitude(matrix):
@@ -37,13 +37,14 @@ def variable_size(type):
         return 9
 
 
-def main(
+def main(  # noqa: C901
     root_path="./Data",
     source_dir="Heat Exchanger 1",
     type="LES",
     reynolds_number="2243",
     high_fidelity="High_Fedility",
     frozen="Frozen_K_Omega",
+    nu=None,
 ):
     variable_names = {
         "k": {"type": "scalar", "folder": frozen},
@@ -58,12 +59,11 @@ def main(
     data_dict = {}
 
     # Step 1 - Get list of all simulations
-    source_path = os.path.join(root_path, source_dir, type, reynolds_number, "raw")
-    target_path = os.path.join(root_path, source_dir, type, reynolds_number, "preprocessed")
+    source_path = Path(root_path, source_dir, type, reynolds_number, "raw")
+    target_path = Path(root_path, source_dir, type, reynolds_number, "preprocessed")
 
     # Step 2 - Loop through all field variables
-    dataset_size = 1
-    folder_name = ""
+    dataset_size = None
 
     for name in variable_names:
         folder_name = variable_names[name]["folder"]
@@ -82,14 +82,16 @@ def main(
 
         elif variable_names[name]["type"] == "asymmetric-tensor":
             data_read = readtensor(source_path, folder_name, name).T
+        else:
+            raise ValueError(f"Unknown field type {variable_names[name]['type']!r} for variable {name}")
 
         dataset_size_new = data_read.shape[0]
-        data_dict[name] = data_read
-        data_read = 0
-
-        if dataset_size > 0 and dataset_size != dataset_size_new:
-            assert f"Inconsistent data load. Variable {name} has an different number of cells"
+        if dataset_size is not None and dataset_size != dataset_size_new:
+            raise ValueError(
+                f"Inconsistent data load: variable {name} has {dataset_size_new} cells, expected {dataset_size}"
+            )
         dataset_size = dataset_size_new
+        data_dict[name] = data_read
 
     Neural_Network_dict = {}
     UMean = data_dict["UMean"]
@@ -100,7 +102,8 @@ def main(
     Neural_Network_dict["k"] = k
 
     print("Calculating local reynolds number.....", "\n")
-    nu = input("Insert value kinematic viscosity: ")
+    if nu is None:
+        nu = input("Insert value kinematic viscosity: ")
     nu = float(nu)
     wall_dist = data_dict["WallDistance"]
     R_T = (wall_dist * np.sqrt(k)) / nu
@@ -135,7 +138,8 @@ def main(
             Neural_Network_dict[colmn_name] = data_dict[name][:, i]
 
     Neural_Network_df = pd.DataFrame(Neural_Network_dict)
-    Neural_Network_data_path = os.path.join(target_path, "Neural_Network_data.csv")
+    target_path.mkdir(parents=True, exist_ok=True)
+    Neural_Network_data_path = target_path / "Neural_Network_data.csv"
     Neural_Network_df.to_csv(Neural_Network_data_path)
 
 

@@ -29,6 +29,7 @@ data_filtering(
     input_feature_list=["V_R", "R_T"],
     k_threshold=0.1,
     data_breakdown_cutoff=True,
+    root_path=ROOT_DIR,
 )
 
 # Train model
