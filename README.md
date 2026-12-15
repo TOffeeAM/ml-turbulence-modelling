@@ -17,3 +17,29 @@ The datasets are available by contacting TOffeeAM (https://www.toffeeam.co.uk/co
 The LES and DNS simulations were generated using OpenFOAM v8 (https://openfoam.org/version/8/).
 
 ## Installation
+
+Requires Python 3.12–3.14. Install the package into your environment with:
+
+```bash
+pip install git+https://github.com/TOffeeAM/ml-turbulence-modelling.git
+```
+
+### Development
+
+The project is managed with [uv](https://docs.astral.sh/uv/). Clone the repository, then:
+
+```bash
+uv sync                          # create .venv with the package and the dev tools
+uv run pre-commit install        # run ruff on every commit
+uv run pytest                    # run the tests
+uv run ruff check . && uv run ruff format --check .
+uvx --with tox-uv tox            # locally lint + test across Python versions
+```
+
+### Example
+
+`examples/heat_exchanger.py` runs the full pipeline (preprocess, filter, train) on a dataset placed in `./Data`:
+
+```bash
+uv run python examples/heat_exchanger.py
+```
