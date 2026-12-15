@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from turbulence_model.FNN import FNN
+from toffeex.mlturb.FNN import FNN
 
 
 @pytest.fixture

@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from turbulence_model.data_filtering import main as data_filtering
-from turbulence_model.preprocess import main as preprocess
-from turbulence_model.train import main as train
+from toffeex.mlturb.data_filtering import main as data_filtering
+from toffeex.mlturb.preprocess import main as preprocess
+from toffeex.mlturb.train import main as train
 
 ROOT_DIR = str(Path(__file__).parent.parent.resolve() / "Data")
 DATA_DIR = "Heat Exchanger 1"

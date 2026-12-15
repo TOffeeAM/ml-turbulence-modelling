@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from turbulence_model.preprocess import main
+from toffeex.mlturb.preprocess import main
 
 NU = 1.5e-5
 EXPECTED_COLUMNS = [

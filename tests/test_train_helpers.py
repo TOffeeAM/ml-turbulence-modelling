@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from turbulence_model.train import dds, mse_loss_per_component, normalized_loss, weights
+from toffeex.mlturb.train import dds, mse_loss_per_component, normalized_loss, weights
 
 
 def test_normalized_loss_is_mean_relative_error():
