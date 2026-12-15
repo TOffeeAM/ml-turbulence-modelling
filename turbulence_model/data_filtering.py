@@ -27,6 +27,7 @@ def main(
         cutoffs = {"I_1": 0.95, "I_2": 0.95}
     if input_feature_list is None:
         input_feature_list = ["V_R", "R_T"]
+    root_path = str(root_path)
     arguments = locals()
 
     # Step 0 - Set Paths

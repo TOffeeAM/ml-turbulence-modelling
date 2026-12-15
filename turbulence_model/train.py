@@ -104,6 +104,7 @@ def main(  # noqa: C901
         ]
     if num_neurons is None:
         num_neurons = [5, 5, 5, 5]
+    root_path = str(root_path)
 
     # Step 0 - Create model folder:
     arguments = locals()
