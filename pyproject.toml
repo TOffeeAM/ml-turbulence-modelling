@@ -99,3 +99,17 @@ branch = true
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
+
+[tool.tox]
+requires = ["tox>=4.22", "tox-uv>=1.30"]
+env_list = ["lint", "3.12", "3.13", "3.14"]
+
+[tool.tox.env_run_base]
+description = "run tests with {base_python}"
+dependency_groups = ["dev"]
+commands = [["pytest", { replace = "posargs", default = ["--cov"], extend = true }]]
+
+[tool.tox.env.lint]
+description = "run ruff lint and format checks"
+skip_install = true
+commands = [["ruff", "check", "."], ["ruff", "format", "--check", "."]]
